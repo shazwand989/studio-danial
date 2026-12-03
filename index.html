@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio Danial</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #0f0f12; color: #f4f4f5; line-height: 1.6; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 8%; }
+    .logo { font-weight: 700; font-size: 1.2rem; letter-spacing: 0.05em; }
+    .logo span { color: #f59e0b; }
+    nav a { color: #a1a1aa; text-decoration: none; margin-left: 1.5rem; }
+    nav a:hover { color: #fff; }
+    .hero { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; padding: 0 8%; }
+    .hero h1 { font-size: clamp(2.5rem, 7vw, 5rem); line-height: 1.1; max-width: 14ch; }
+    .hero h1 span { color: #f59e0b; }
+    .hero p { color: #a1a1aa; max-width: 45ch; margin: 1.5rem 0 2rem; font-size: 1.15rem; }
+    .btn { display: inline-block; background: #f59e0b; color: #0f0f12; padding: 0.8rem 1.8rem; border-radius: 999px; font-weight: 600; text-decoration: none; width: fit-content; }
+    .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; padding: 4rem 8%; }
+    .card { background: #18181b; border: 1px solid #27272a; border-radius: 16px; padding: 2rem; }
+    .card h3 { margin-bottom: 0.5rem; }
+    .card p { color: #a1a1aa; }
+    footer { text-align: center; padding: 3rem 8%; color: #71717a; border-top: 1px solid #27272a; }
+    footer a { color: #f59e0b; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">STUDIO <span>DANIAL</span></div>
+    <nav><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+  </header>
+  <section class="hero">
+    <h1>We build things <span>people love</span> to use.</h1>
+    <p>Studio Danial is a small digital studio crafting websites, web apps, and brands with care and attention to detail.</p>
+    <a class="btn" href="#contact">Start a project</a>
+  </section>
+  <section class="services" id="services">
+    <div class="card"><h3>Web Design</h3><p>Clean, modern, responsive sites that look great on every screen.</p></div>
+    <div class="card"><h3>Development</h3><p>Fast, reliable web apps built with today's best tools.</p></div>
+    <div class="card"><h3>Branding</h3><p>Logos and visual identities that make you memorable.</p></div>
+  </section>
+  <footer id="contact">
+    <p>Let's talk: <a href="mailto:shazwand989@gmail.com">shazwand989@gmail.com</a></p>
+    <p>&copy; 2026 Studio Danial</p>
+  </footer>
+</body>
+</html>
