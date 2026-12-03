@@ -3,46 +3,770 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Studio Danial</title>
+  <meta name="description" content="Studio Danial is a digital studio crafting websites, web apps, and brands with care and attention to detail.">
+  <meta name="theme-color" content="#131315">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Studio Danial">
+  <meta property="og:description" content="A digital studio crafting websites, web apps, and brands with care and attention to detail.">
+  <meta property="og:image" content="https://raw.githubusercontent.com/shazwand989/studio-danial/main/assets/character.jpg">
+  <meta property="og:image:alt" content="Portrait of a Studio Danial creative in a navy blazer">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Studio Danial — Websites, apps, and brands</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23131315'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='700' fill='%23f59e0b'%3ESD%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #0f0f12; color: #f4f4f5; line-height: 1.6; }
-    header { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 8%; }
-    .logo { font-weight: 700; font-size: 1.2rem; letter-spacing: 0.05em; }
-    .logo span { color: #f59e0b; }
-    nav a { color: #a1a1aa; text-decoration: none; margin-left: 1.5rem; }
-    nav a:hover { color: #fff; }
-    .hero { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; padding: 0 8%; }
-    .hero h1 { font-size: clamp(2.5rem, 7vw, 5rem); line-height: 1.1; max-width: 14ch; }
-    .hero h1 span { color: #f59e0b; }
-    .hero p { color: #a1a1aa; max-width: 45ch; margin: 1.5rem 0 2rem; font-size: 1.15rem; }
-    .btn { display: inline-block; background: #f59e0b; color: #0f0f12; padding: 0.8rem 1.8rem; border-radius: 999px; font-weight: 600; text-decoration: none; width: fit-content; }
-    .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; padding: 4rem 8%; }
-    .card { background: #18181b; border: 1px solid #27272a; border-radius: 16px; padding: 2rem; }
-    .card h3 { margin-bottom: 0.5rem; }
-    .card p { color: #a1a1aa; }
-    footer { text-align: center; padding: 3rem 8%; color: #71717a; border-top: 1px solid #27272a; }
-    footer a { color: #f59e0b; text-decoration: none; }
+    :root {
+      --bg: #131315;
+      --bg-elev: #1a1a1e;
+      --bg-card: #1c1c21;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text: #f4f4f5;
+      --muted: #b8b8c0;
+      --amber: #f59e0b;
+      --amber-hot: #fbbf24;
+      --amber-dim: rgba(245, 158, 11, 0.16);
+      --ink: #131315;
+      --pad: clamp(1.25rem, 4.5vw, 5rem);
+      --header-h: 4.5rem;
+      --content: 1220px;
+      --radius: 1.15rem;
+      --font-display: "Syne", "Segoe UI", sans-serif;
+      --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      color-scheme: dark;
+    }
+
+    html, body {
+      overflow-x: clip;
+      max-width: 100%;
+      background: var(--bg);
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 1rem;
+      background:
+        radial-gradient(ellipse 70% 55% at 100% 8%, rgba(245, 158, 11, 0.09), transparent 55%),
+        radial-gradient(ellipse 50% 40% at 0% 100%, rgba(245, 158, 11, 0.04), transparent 50%),
+        var(--bg);
+      min-height: 100svh;
+    }
+
+    img { max-width: 100%; height: auto; display: block; }
+
+    a { color: inherit; }
+
+    :focus { outline: none; }
+
+    :focus-visible {
+      outline: 2px solid var(--amber);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -4rem;
+      z-index: 100;
+      background: var(--amber);
+      color: var(--ink);
+      font-weight: 600;
+      padding: 0.6rem 1rem;
+      border-radius: 0.5rem;
+    }
+
+    .skip-link:focus { top: 1rem; }
+
+    .atmosphere {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      overflow: hidden;
+    }
+
+    .atmosphere-grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      height: var(--header-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0 var(--pad);
+      background: rgba(19, 19, 21, 0.72);
+      backdrop-filter: blur(16px) saturate(1.2);
+      -webkit-backdrop-filter: blur(16px) saturate(1.2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .logo span { color: var(--amber); }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(0.85rem, 3vw, 2rem);
+      flex-shrink: 0;
+    }
+
+    .site-nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .site-nav a:hover { color: var(--text); }
+
+    /* Hero: text sits in the content column; the portrait bleeds to the right edge */
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns:
+        max(var(--pad), calc((100% - var(--content)) / 2))
+        minmax(0, 1.3fr)
+        minmax(0, 0.9fr);
+      column-gap: clamp(0.5rem, 2vw, 2rem);
+      align-items: center;
+      width: 100%;
+      min-height: calc(100svh - var(--header-h));
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 70% 80% at 78% 40%, #000 0%, transparent 70%);
+      -webkit-mask-image: radial-gradient(ellipse 70% 80% at 78% 40%, #000 0%, transparent 70%);
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      grid-column: 2;
+      padding: 3rem 0 3.25rem;
+      max-width: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      color: var(--amber);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 1.75rem;
+      height: 1px;
+      background: var(--amber);
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.35rem, 4.4vw, 4rem);
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--amber);
+    }
+
+    .hero-lead {
+      margin: 1.35rem 0 2rem;
+      color: var(--muted);
+      font-size: clamp(1.02rem, 1.5vw, 1.2rem);
+      line-height: 1.7;
+      max-width: 38ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.9rem 1.55rem;
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--amber);
+      color: var(--ink);
+    }
+
+    .btn-primary:hover { background: var(--amber-hot); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: var(--amber-dim);
+    }
+
+    .hero-visual {
+      position: relative;
+      z-index: 1;
+      grid-column: 3;
+      align-self: stretch;
+      min-height: min(42rem, calc(100svh - var(--header-h)));
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 85%;
+      height: 75%;
+      right: 0;
+      bottom: 10%;
+      background: radial-gradient(ellipse at 72% 38%, rgba(245, 158, 11, 0.38) 0%, rgba(245, 158, 11, 0.1) 42%, transparent 70%);
+      filter: blur(28px);
+      pointer-events: none;
+    }
+
+    .hero-glow-cool {
+      position: absolute;
+      width: 55%;
+      height: 50%;
+      left: 0;
+      bottom: 18%;
+      background: radial-gradient(ellipse at center, rgba(80, 100, 140, 0.16), transparent 70%);
+      filter: blur(24px);
+      pointer-events: none;
+    }
+
+    .hero-portrait {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 28px 48px rgba(0, 0, 0, 0.5));
+      /* Soften the left and bottom into the page. Right edge bleeds off-canvas. */
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 16%, #000 100%),
+                          linear-gradient(to top, transparent 0%, #000 16%, #000 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 16%, #000 100%),
+                  linear-gradient(to top, transparent 0%, #000 16%, #000 100%);
+      -webkit-mask-composite: source-in;
+      mask-composite: intersect;
+    }
+
+    .hero-portrait-float {
+      width: 100%;
+      height: 100%;
+      animation: float 7.5s ease-in-out infinite;
+    }
+
+    .hero-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center bottom;
+    }
+
+    .section {
+      width: min(var(--content), calc(100% - 2 * var(--pad)));
+      margin: 0 auto;
+      padding: 5.5rem 0;
+    }
+
+    .section-head {
+      max-width: 38rem;
+      margin-bottom: 2.75rem;
+    }
+
+    .section-kicker {
+      color: var(--amber);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      text-wrap: balance;
+    }
+
+    .section-head p {
+      margin-top: 0.85rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 40%),
+        var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem 1.6rem 1.85rem;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(245, 158, 11, 0.35);
+      transform: translateY(-3px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(245, 158, 11, 0.08);
+    }
+
+    .card-icon {
+      width: 2.6rem;
+      height: 2.6rem;
+      display: grid;
+      place-items: center;
+      border-radius: 0.75rem;
+      background: var(--amber-dim);
+      color: var(--amber);
+      margin-bottom: 1.2rem;
+    }
+
+    .card-icon svg {
+      width: 1.25rem;
+      height: 1.25rem;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .card h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.55rem;
+    }
+
+    .card p { color: var(--muted); font-size: 0.98rem; }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.25rem;
+      list-style: none;
+    }
+
+    .step { padding: 0.25rem 0.15rem; }
+
+    .step-num {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.7rem;
+      color: var(--amber);
+      letter-spacing: -0.04em;
+      margin-bottom: 0.7rem;
+      display: block;
+    }
+
+    .step h3 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .step p { color: var(--muted); font-size: 0.95rem; }
+
+    .contact {
+      text-align: center;
+      padding: 5.5rem var(--pad);
+      position: relative;
+    }
+
+    .contact::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.35), transparent);
+    }
+
+    .contact h2 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      text-wrap: balance;
+      margin: 0 auto 1rem;
+      max-width: 16ch;
+    }
+
+    .contact p {
+      color: var(--muted);
+      margin-bottom: 1.75rem;
+      font-size: 1.08rem;
+    }
+
+    .contact-email {
+      color: var(--amber);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .contact-email:hover {
+      color: var(--amber-hot);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .site-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      width: min(var(--content), calc(100% - 2 * var(--pad)));
+      margin: 0 auto;
+      padding: 1.75rem 0 2.25rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .site-footer a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .site-footer a:hover { color: var(--amber); }
+
+    .hero-copy > * { animation: fade-up 0.85s ease both; }
+    .hero-copy > :nth-child(1) { animation-delay: 0.05s; }
+    .hero-copy > :nth-child(2) { animation-delay: 0.16s; }
+    .hero-copy > :nth-child(3) { animation-delay: 0.28s; }
+    .hero-copy > :nth-child(4) { animation-delay: 0.4s; }
+    .hero-visual { animation: fade-in 1.1s ease both 0.25s; }
+
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fade-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* Tablet */
+    @media (max-width: 960px) {
+      .hero {
+        min-height: auto;
+        grid-template-columns:
+          var(--pad)
+          minmax(0, 1.3fr)
+          minmax(0, 0.9fr);
+      }
+
+      .hero-copy { padding: 2.5rem 0 2.25rem; }
+
+      .hero-visual {
+        min-height: min(34rem, 64svh);
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .process-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.75rem 1.5rem;
+      }
+    }
+
+    /* Narrow tablet / large phones: stack the hero so the portrait never covers type */
+    @media (max-width: 720px) {
+      .logo {
+        letter-spacing: 0.1em;
+        font-size: 0.82rem;
+      }
+
+      .site-nav { gap: 0.75rem; }
+      .site-nav a { font-size: 0.84rem; }
+
+      .hero {
+        grid-template-columns: var(--pad) minmax(0, 1fr) var(--pad);
+        gap: 0;
+        padding: 0;
+      }
+
+      .hero-copy {
+        grid-column: 2;
+        padding: 2rem 0 0.75rem;
+        max-width: none;
+      }
+
+      .hero-visual {
+        grid-column: 2;
+        min-height: 0;
+        height: auto;
+        max-height: 26rem;
+        width: min(22rem, 100%);
+        justify-self: center;
+        justify-content: center;
+        margin: 0 auto;
+      }
+
+      .hero-portrait {
+        -webkit-mask-image:
+          linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%),
+          linear-gradient(to top, transparent 0%, #000 14%, #000 100%);
+        mask-image:
+          linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%),
+          linear-gradient(to top, transparent 0%, #000 14%, #000 100%);
+        -webkit-mask-composite: source-in;
+        mask-composite: intersect;
+      }
+
+      .hero-portrait img {
+        height: auto;
+        max-height: 26rem;
+        object-fit: contain;
+        margin-inline: auto;
+      }
+
+      .hero-portrait-float { height: auto; }
+
+      .services-grid,
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .process-grid { gap: 1.5rem; }
+
+      .section { padding: 4rem 0; }
+
+      .site-footer { justify-content: center; text-align: center; }
+    }
+
+    @media (max-width: 420px) {
+      .site-header { padding-inline: 1rem; }
+      .hero-actions { width: 100%; }
+      .hero-actions .btn { flex: 1 1 auto; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <div class="logo">STUDIO <span>DANIAL</span></div>
-    <nav><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="atmosphere" aria-hidden="true"><div class="atmosphere-grain"></div></div>
+
+  <header class="site-header">
+    <a class="logo" href="#top">Studio <span>Danial</span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </header>
-  <section class="hero">
-    <h1>We build things <span>people love</span> to use.</h1>
-    <p>Studio Danial is a small digital studio crafting websites, web apps, and brands with care and attention to detail.</p>
-    <a class="btn" href="#contact">Start a project</a>
-  </section>
-  <section class="services" id="services">
-    <div class="card"><h3>Web Design</h3><p>Clean, modern, responsive sites that look great on every screen.</p></div>
-    <div class="card"><h3>Development</h3><p>Fast, reliable web apps built with today's best tools.</p></div>
-    <div class="card"><h3>Branding</h3><p>Logos and visual identities that make you memorable.</p></div>
-  </section>
-  <footer id="contact">
-    <p>Let's talk: <a href="mailto:shazwand989@gmail.com">shazwand989@gmail.com</a></p>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-heading">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="eyebrow">Digital studio</p>
+        <h1 id="hero-heading">We build things<br><em>people love</em><br>to use.</h1>
+        <p class="hero-lead">Studio Danial crafts websites, web apps, and brands with care — considered design, solid engineering, and a clear point of view.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="mailto:shazwand989@gmail.com">Start a project</a>
+          <a class="btn btn-secondary" href="#services">View services</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-glow-cool" aria-hidden="true"></div>
+        <div class="hero-portrait">
+          <div class="hero-portrait-float">
+            <picture>
+              <source
+                type="image/webp"
+                srcset="assets/character-480.webp 480w, assets/character.webp 864w"
+                sizes="(max-width: 720px) 80vw, (max-width: 960px) 46vw, 56vw">
+              <source
+                type="image/jpeg"
+                srcset="assets/character-480.jpg 480w, assets/character.jpg 864w"
+                sizes="(max-width: 720px) 80vw, (max-width: 960px) 46vw, 56vw">
+              <img
+                src="assets/character.jpg"
+                width="864"
+                height="1152"
+                alt="Portrait of a Studio Danial creative in a navy blazer, photographed in cinematic studio light"
+                fetchpriority="high"
+                decoding="async">
+            </picture>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services" aria-labelledby="services-heading">
+      <div class="section-head">
+        <p class="section-kicker">Services</p>
+        <h2 id="services-heading">Design, build, and identity — done with intention.</h2>
+        <p>A focused studio practice for teams who want work that looks sharp and holds up in use.</p>
+      </div>
+      <div class="services-grid">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="14" rx="2"></rect>
+              <path d="M3 8h18M8 18v2M16 18v2M10 20h4"></path>
+            </svg>
+          </div>
+          <h3>Web Design</h3>
+          <p>Clean, modern interfaces with a strong hierarchy. Responsive sites that feel considered on every screen.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M8 8 4 12l4 4M16 8l4 4-4 4M13 5l-2 14"></path>
+            </svg>
+          </div>
+          <h3>Development</h3>
+          <p>Fast, reliable web apps built with modern tools, with performance and maintainability treated as design work.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 3.5 14.2 9l5.8.5-4.4 3.8 1.4 5.7L12 16.2 6.99 19l1.4-5.7L4 9.5 9.8 9 12 3.5z"></path>
+            </svg>
+          </div>
+          <h3>Branding</h3>
+          <p>Logos, typography, and visual systems that make a product or practice memorable without the noise.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="process" aria-labelledby="process-heading" style="padding-top: 1.5rem;">
+      <div class="section-head">
+        <p class="section-kicker">Process</p>
+        <h2 id="process-heading">A clear path from brief to launch.</h2>
+        <p>Simple stages, close collaboration, and no mystery about what happens next.</p>
+      </div>
+      <ol class="process-grid">
+        <li class="step">
+          <span class="step-num">01</span>
+          <h3>Discover</h3>
+          <p>We start with your goals, audience, and constraints, so the work has a clear job to do.</p>
+        </li>
+        <li class="step">
+          <span class="step-num">02</span>
+          <h3>Design</h3>
+          <p>Then we shape the look, flow, and message until the product feels inevitable.</p>
+        </li>
+        <li class="step">
+          <span class="step-num">03</span>
+          <h3>Build</h3>
+          <p>Clean, performant implementation that holds up in the real world — not just in a mockup.</p>
+        </li>
+        <li class="step">
+          <span class="step-num">04</span>
+          <h3>Launch</h3>
+          <p>We ship carefully, refine what’s needed, and stay close as the work goes live.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Let’s make something you’re proud of.</h2>
+      <p>Tell me about the project. I read every email.</p>
+      <div class="hero-actions" style="justify-content: center;">
+        <a class="btn btn-primary" href="mailto:shazwand989@gmail.com">Start a project</a>
+        <a class="contact-email" href="mailto:shazwand989@gmail.com">shazwand989@gmail.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
     <p>&copy; 2026 Studio Danial</p>
+    <p><a href="mailto:shazwand989@gmail.com">shazwand989@gmail.com</a></p>
   </footer>
 </body>
 </html>
